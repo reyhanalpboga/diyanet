@@ -3,6 +3,7 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import ProfilKarti from './components/ProfilKarti.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -114,10 +115,12 @@ function App() {
       </section>
 
           <>
-      <h1>Panel Başlığı</h1>
+      <h3>Panel Başlığı</h3>
       <p>Panel açıklaması</p>
       <button type="button">Deneme</button>
           </>
+
+          <ProfilKarti />
 
       <div className="ticks"></div>
       <section id="spacer"></section>
