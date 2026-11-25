@@ -113,6 +113,12 @@ function App() {
         </div>
       </section>
 
+          <>
+      <h1>Panel Başlığı</h1>
+      <p>Panel açıklaması</p>
+      <button type="button">Deneme</button>
+          </>
+
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
