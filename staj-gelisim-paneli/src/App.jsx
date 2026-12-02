@@ -29,6 +29,14 @@ function App() {
         >
           Count is {count}
         </button>
+
+        <button
+        type="button"
+        className="counter"
+        onClick={() => setCount((currentCount) => currentCount - 1)}  >
+        Azalt
+      </button>
+
       </section>
 
       <div className="ticks"></div>
