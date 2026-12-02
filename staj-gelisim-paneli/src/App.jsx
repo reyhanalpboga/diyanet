@@ -7,6 +7,7 @@ import ProfilKarti from './components/ProfilKarti.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [activeTab, setActiveTab] = useState("Hakkımda")
 
   return (
     <>
@@ -125,7 +126,36 @@ function App() {
           <>
       <h3>Panel Başlığı</h3>
       <p>Panel açıklaması</p>
-      <button type="button">Deneme</button>
+
+      <div className="tab-buttons">
+      <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>
+        Hakkımda
+      </button>
+
+
+      <button type="button" className={activeTab === "Öğrendiklerim" ? "active-tab" : ""} onClick={() => setActiveTab("Öğrendiklerim")}>
+        Öğrendiklerim
+      </button>
+
+      <button type="button" className={activeTab === "Hedef" ? "active-tab" : ""} onClick={() => setActiveTab("Hedef")}>
+        Hedef
+      </button>
+    </div>
+
+
+    <div>
+      {activeTab === "Hakkımda" && <p>Ben Reyhan Alpboğa.</p>}
+      {activeTab === "Öğrendiklerim" && (
+        <p>React, props ve useState öğreniyorum.</p>
+      )}
+      {activeTab === "Hedef" && (
+        <p>React ile etkileşimli sayfalar geliştirmek.</p>
+      )}
+    </div>
+
+      <button type="button" className="demo-button">
+        Deneme
+      </button>
           </>
 
             

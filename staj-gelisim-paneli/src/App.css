@@ -1,3 +1,26 @@
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+
+}
+
+.active-tab {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-weight: 600;
+}
+
+.demo-button {
+  align-self: center;
+  width: auto;
+  font-size: 13px;
+  padding: 3px 8px;
+}
+
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
