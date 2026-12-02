@@ -1,11 +1,11 @@
-function ProfilKarti() {
+function ProfilKarti({ baslik, aciklama }) {
   return (
     <article>
-      <h2>Reyhan Alpboğa</h2>
-      <p>Alan: Frontend geliştirme</p>
-      <p>Web arayüzleri geliştirmeyi öğreniyorum.</p>
+     <h2>{baslik}</h2>
+     <p>{aciklama}</p>
+     <p>Bu sabit bir yazıdır.</p>
     </article>
   )
 }
 
-export default ProfilKarti 
+export default ProfilKarti   

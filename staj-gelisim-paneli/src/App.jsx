@@ -120,7 +120,10 @@ function App() {
       <button type="button">Deneme</button>
           </>
 
-          <ProfilKarti />
+          <ProfilKarti
+           baslik="Reyhan Alpboğa"
+           aciklama="Frontend geliştirme öğreniyorum."
+          />
 
       <div className="ticks"></div>
       <section id="spacer"></section>
