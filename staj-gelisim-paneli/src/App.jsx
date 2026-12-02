@@ -120,9 +120,21 @@ function App() {
       <button type="button">Deneme</button>
           </>
 
+            
           <ProfilKarti
-           baslik="Reyhan Alpboğa"
-           aciklama="Frontend geliştirme öğreniyorum."
+           baslik="Tailwind kartı"
+           aciklama="Tailwind CSS ile kart tasarımını öğreniyorum."
+          />
+
+          <ProfilKarti
+          baslik="Git commit"
+          aciklama="Değişiklikleri anlamlı bir mesajla kaydetmeyi öğrendim."
+          />
+          
+          <ProfilKarti
+          baslik="React araştırması"
+          aciklama="React bileşenlerinin tekrar kullanılabilirliğini araştırıyorum."
+         
           />
 
       <div className="ticks"></div>
