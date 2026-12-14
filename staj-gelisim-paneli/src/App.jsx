@@ -7,12 +7,29 @@ import ProfilKarti from './components/ProfilKarti.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
+  let plainCount = 0
   const [activeTab, setActiveTab] = useState("Hakkımda")
+  const [yazi, setYazi] = useState("")
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
   Öğrendiklerim: "React, props ve useState öğreniyorum.",
   Hedef: "React ile etkileşimli sayfalar geliştirmek.",
 }
+
+
+
+        const arttir = () => {
+          setCount(count + 1)
+        }
+
+        const azalt = () => {
+          setCount(count - 1)
+        }
+
+        const duzArttir = () => {
+        plainCount = plainCount + 1
+}
+
 
   return (
     <>
@@ -28,21 +45,26 @@ function App() {
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
 
-        <button
-        type="button"
-        className="counter"
-        onClick={() => setCount((currentCount) => currentCount - 1)}  >
-        Azalt
-      </button>
+<div>
 
+  <p>Count: {count}</p>
+
+  <button type="button" onClick={arttir}>
+    Arttır
+  </button>
+  <br />
+  <button type="button" onClick={azalt}>
+    Azalt
+  </button>
+</div>
+
+<p>Düz değişken: {plainCount}</p>
+
+<button type="button" onClick={duzArttir}>
+  Düz değişkeni artır
+</button>
+        
       </section>
 
       <div className="ticks"></div>
@@ -131,6 +153,14 @@ function App() {
           <>
       <h3>Panel Başlığı</h3>
       <p>Panel açıklaması</p>
+
+      <input className="text-input"
+        type="text"
+        value={yazi}
+        onChange={(event) => setYazi(event.target.value)}
+      />
+
+      <p>Yazılan: {yazi}</p>
 
       <div className="tab-buttons">
       <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>
