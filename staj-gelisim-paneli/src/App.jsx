@@ -10,6 +10,9 @@ function App() {
   let plainCount = 0
   const [activeTab, setActiveTab] = useState("Hakkımda")
   const [yazi, setYazi] = useState("")
+  const [baslik, setBaslik] = useState("")
+  const [konu, setKonu] = useState("")
+  const [kayitlar, setKayitlar] = useState([])
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
   Öğrendiklerim: "React, props ve useState öğreniyorum.",
@@ -30,6 +33,10 @@ function App() {
         plainCount = plainCount + 1
 }
 
+        const kayitEkle = (event) => {
+          event.preventDefault()
+          setKayitlar([...kayitlar, { baslik, konu }])
+        }
 
   return (
     <>
@@ -161,6 +168,36 @@ function App() {
       />
 
       <p>Yazılan: {yazi}</p>
+
+    <form className="entry-form" onSubmit={kayitEkle}>
+  <label>
+    Başlık:
+    <input
+      type="text"
+      value={baslik}
+      onChange={(event) => setBaslik(event.target.value)}
+    />
+  </label>
+
+  <label>
+    Konu:
+    <input
+      type="text"
+      value={konu}
+      onChange={(event) => setKonu(event.target.value)}
+    />
+  </label>
+
+  <button type="submit">Ekle</button>
+</form>
+
+<ul className="entry-list">
+        {kayitlar.map((kayit, index) => (
+        <li key={index}>
+          <strong>{kayit.baslik}</strong>: {kayit.konu}
+        </li>
+      ))}
+    </ul>
 
       <div className="tab-buttons">
       <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>
