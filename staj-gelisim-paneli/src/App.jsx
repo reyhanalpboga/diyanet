@@ -13,6 +13,7 @@ function App() {
   const [baslik, setBaslik] = useState("")
   const [konu, setKonu] = useState("")
   const [kayitlar, setKayitlar] = useState([])
+  const [uyari, setUyari] = useState("")
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
   Öğrendiklerim: "React, props ve useState öğreniyorum.",
@@ -35,6 +36,13 @@ function App() {
 
         const kayitEkle = (event) => {
           event.preventDefault()
+
+          if (baslik.trim() === "") {
+            setUyari("Başlık boş bırakılamaz.")
+            return
+          }
+
+          setUyari("")
           setKayitlar([...kayitlar, { baslik, konu }])
         }
 
@@ -178,6 +186,8 @@ function App() {
       onChange={(event) => setBaslik(event.target.value)}
     />
   </label>
+
+    {uyari && <p className="warning">{uyari}</p>}
 
   <label>
     Konu:
