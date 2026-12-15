@@ -5,15 +5,20 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import ProfilKarti from './components/ProfilKarti.jsx'
 
+const sabitKayitlar = [
+  { id: 1, baslik: "React", konu: "Bileşenleri öğreniyorum", durum: "Tamamlandı" },
+  { id: 2, baslik: "Props", konu: "Bileşenlere veri gönderiyorum", durum: "Tamamlandı" },
+  { id: 3, baslik: "State", konu: "Değişen bilgiyi tutuyorum", durum: "Devam ediyor" },
+  { id: 4, baslik: "Sekmeler", konu: "State ile içerik değiştiriyorum", durum: "Tamamlandı" },
+  { id: 5, baslik: "Kontrollü input", konu: "Input değerini state'e bağlıyorum", durum: "Tamamlandı" },
+  { id: 6, baslik: "map ve key", konu: "Liste elemanlarını gösteriyorum", durum: "Devam ediyor" },
+]
+
 function App() {
   const [count, setCount] = useState(0)
   let plainCount = 0
   const [activeTab, setActiveTab] = useState("Hakkımda")
   const [yazi, setYazi] = useState("")
-  const [baslik, setBaslik] = useState("")
-  const [konu, setKonu] = useState("")
-  const [kayitlar, setKayitlar] = useState([])
-  const [uyari, setUyari] = useState("")
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
   Öğrendiklerim: "React, props ve useState öğreniyorum.",
@@ -33,18 +38,6 @@ function App() {
         const duzArttir = () => {
         plainCount = plainCount + 1
 }
-
-        const kayitEkle = (event) => {
-          event.preventDefault()
-
-          if (baslik.trim() === "") {
-            setUyari("Başlık boş bırakılamaz.")
-            return
-          }
-
-          setUyari("")
-          setKayitlar([...kayitlar, { baslik, konu }])
-        }
 
   return (
     <>
@@ -177,34 +170,12 @@ function App() {
 
       <p>Yazılan: {yazi}</p>
 
-    <form className="entry-form" onSubmit={kayitEkle}>
-  <label>
-    Başlık:
-    <input
-      type="text"
-      value={baslik}
-      onChange={(event) => setBaslik(event.target.value)}
-    />
-  </label>
+   
 
-    {uyari && <p className="warning">{uyari}</p>}
-
-  <label>
-    Konu:
-    <input
-      type="text"
-      value={konu}
-      onChange={(event) => setKonu(event.target.value)}
-    />
-  </label>
-
-  <button type="submit">Ekle</button>
-</form>
-
-<ul className="entry-list">
-        {kayitlar.map((kayit, index) => (
-        <li key={index}>
-          <strong>{kayit.baslik}</strong>: {kayit.konu}
+    <ul className="entry-list">
+      {sabitKayitlar.map((kayit) => (
+        <li key={kayit.id}>
+          <strong>{kayit.baslik}</strong>: {kayit.konu} — {kayit.durum}
         </li>
       ))}
     </ul>
