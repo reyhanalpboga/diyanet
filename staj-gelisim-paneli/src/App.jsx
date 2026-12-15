@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import ProfilKarti from './components/ProfilKarti.jsx'
+import KayitKarti from './components/KayitKarti.jsx'
 
 const sabitKayitlar = [
   { id: 1, baslik: "React", konu: "Bileşenleri öğreniyorum", durum: "Tamamlandı" },
@@ -19,6 +20,8 @@ function App() {
   let plainCount = 0
   const [activeTab, setActiveTab] = useState("Hakkımda")
   const [yazi, setYazi] = useState("")
+  const [listeBosMu, setListeBosMu] = useState(false)
+  const gosterilecekKayitlar = listeBosMu ? [] : sabitKayitlar
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
   Öğrendiklerim: "React, props ve useState öğreniyorum.",
@@ -170,15 +173,28 @@ function App() {
 
       <p>Yazılan: {yazi}</p>
 
-   
+    <button
+      type="button"
+      className="demo-button"
+      onClick={() => setListeBosMu(!listeBosMu)}
+    >
+      {listeBosMu ? "Dolu listeyi göster" : "Boş listeyi göster"}
+    </button>
 
-    <ul className="entry-list">
-      {sabitKayitlar.map((kayit) => (
-        <li key={kayit.id}>
-          <strong>{kayit.baslik}</strong>: {kayit.konu} — {kayit.durum}
-        </li>
-      ))}
-    </ul>
+    {gosterilecekKayitlar.length === 0 ? (
+      <p className="empty-list">Henüz kayıt yok</p>
+    ) : (
+      <ul className="entry-list">
+        {gosterilecekKayitlar.map((kayit) => (
+          <KayitKarti
+            key={kayit.id}
+            baslik={kayit.baslik}
+            konu={kayit.konu}
+            durum={kayit.durum}
+          />
+        ))}
+      </ul>
+    )}
 
       <div className="tab-buttons">
       <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>

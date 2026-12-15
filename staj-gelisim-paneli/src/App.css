@@ -42,11 +42,34 @@
 }
 
 .entry-list {
-  width: 220px;
+  width: 320px;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
   margin: 16px auto;
   padding: 0;
   list-style: none;
-  text-align: center;
+}
+
+.record-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--social-bg);
+  text-align: left;
+}
+
+.record-card h3 {
+  margin: 0 0 6px;
+  color: var(--text-h);
+}
+
+.record-card p + p {
+  margin-top: 4px;
+}
+
+.empty-list {
+  margin: 16px 0;
 }
 
  .text-input {
