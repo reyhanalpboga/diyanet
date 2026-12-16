@@ -10,7 +10,7 @@ const sabitKayitlar = [
   { id: 1, baslik: "React", konu: "Bileşenleri öğreniyorum", durum: "Tamamlandı" },
   { id: 2, baslik: "Props", konu: "Bileşenlere veri gönderiyorum", durum: "Tamamlandı" },
   { id: 3, baslik: "State", konu: "Değişen bilgiyi tutuyorum", durum: "Devam ediyor" },
-  { id: 4, baslik: "Sekmeler", konu: "State ile içerik değiştiriyorum", durum: "Tamamlandı" },
+  { id: 4, baslik: "Sekmeler", konu: "State ile içerik değiştiriyorum", durum: "Bekliyor" },
   { id: 5, baslik: "Kontrollü input", konu: "Input değerini state'e bağlıyorum", durum: "Tamamlandı" },
   { id: 6, baslik: "map ve key", konu: "Liste elemanlarını gösteriyorum", durum: "Devam ediyor" },
 ]

@@ -268,3 +268,25 @@
 .warning {
   color: red;
 }
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+}
+
+.status-pending {
+  color: #555;
+  background: #e5e7eb;
+}
+
+.status-progress {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.status-done {
+  color: #15803d;
+  background: #dcfce7;
+}
