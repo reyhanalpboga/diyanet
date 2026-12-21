@@ -1,11 +1,10 @@
 function ProfilKarti({ baslik, aciklama }) {
   return (
-    <article>
-     <h2>{baslik}</h2>
-     <p>{aciklama}</p>
-     <p>Bu sabit bir yazıdır.</p>
+    <article className="profile-note">
+      <h3>{baslik}</h3>
+      <p>{aciklama}</p>
     </article>
   )
 }
 
-export default ProfilKarti   
+export default ProfilKarti

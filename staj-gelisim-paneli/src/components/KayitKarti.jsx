@@ -9,10 +9,10 @@ function KayitKarti({ baslik, konu, durum }) {
     <li className="record-card">
       <h3>{baslik}</h3>
       <p>{konu}</p>
-      <p>
-        Durum: <span className={`status-badge ${durumSiniflari[durum]}`}>{durum}</span>
+      <p className="record-status">
+        Durum <span className={`status-badge ${durumSiniflari[durum]}`}>{durum}</span>
       </p>
-      {durum === "Tamamlandı" && <span>Bitti</span>}
+      {durum === 'Tamamlandı' && <span className="finished-label">Bitti</span>}
     </li>
   )
 }

@@ -1,270 +1,192 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import ProfilKarti from './components/ProfilKarti.jsx'
 import KayitKarti from './components/KayitKarti.jsx'
 
-const sabitKayitlar = [
-  { id: 1, baslik: "React", konu: "Bileşenleri öğreniyorum", durum: "Tamamlandı" },
-  { id: 2, baslik: "Props", konu: "Bileşenlere veri gönderiyorum", durum: "Tamamlandı" },
-  { id: 3, baslik: "State", konu: "Değişen bilgiyi tutuyorum", durum: "Devam ediyor" },
-  { id: 4, baslik: "Sekmeler", konu: "State ile içerik değiştiriyorum", durum: "Bekliyor" },
-  { id: 5, baslik: "Kontrollü input", konu: "Input değerini state'e bağlıyorum", durum: "Tamamlandı" },
-  { id: 6, baslik: "map ve key", konu: "Liste elemanlarını gösteriyorum", durum: "Devam ediyor" },
+const baslangicKayitlari = [
+  { id: 1, baslik: 'React', konu: 'Bileşenleri öğreniyorum', durum: 'Tamamlandı' },
+  { id: 2, baslik: 'Props', konu: 'Bileşenlere veri gönderiyorum', durum: 'Tamamlandı' },
+  { id: 3, baslik: 'State', konu: 'Değişen bilgiyi tutuyorum', durum: 'Devam ediyor' },
+  { id: 4, baslik: 'Sekmeler', konu: 'State ile içerik değiştiriyorum', durum: 'Bekliyor' },
+  { id: 5, baslik: 'Kontrollü input', konu: 'Input değerini state’e bağlıyorum', durum: 'Tamamlandı' },
+  { id: 6, baslik: 'map ve key', konu: 'Liste elemanlarını gösteriyorum', durum: 'Devam ediyor' },
 ]
 
+const profilBilgileri = {
+  Hakkımda: 'Ben Reyhan Alpboğa. Stajyer Gelişim Paneli üzerinde çalışıyorum.',
+  Öğrendiklerim: 'Bileşen, props, state, kontrollü form ve listelemeyi öğreniyorum.',
+  Hedef: 'React ile etkileşimli ve düzenli uygulamalar geliştirmek.',
+}
+
+const sekmeler = ['Kayıtlar', ...Object.keys(profilBilgileri)]
+
 function App() {
-  const [count, setCount] = useState(0)
-  let plainCount = 0
-  const [activeTab, setActiveTab] = useState("Hakkımda")
-  const [yazi, setYazi] = useState("")
-  const [listeBosMu, setListeBosMu] = useState(false)
-  const [yukleniyor, setYukleniyor] = useState(false)
-  const [kayitlarYuklendi, setKayitlarYuklendi] = useState(false)
-  const gosterilecekKayitlar = listeBosMu ? [] : sabitKayitlar
-  const tabContents = {
-  Hakkımda: "Ben Reyhan Alpboğa.",
-  Öğrendiklerim: "React, props ve useState öğreniyorum.",
-  Hedef: "React ile etkileşimli sayfalar geliştirmek.",
-}
+  const [aktifSekme, setAktifSekme] = useState('Kayıtlar')
+  const [kayitlar, setKayitlar] = useState(baslangicKayitlari)
+  const [form, setForm] = useState({
+    baslik: '',
+    konu: '',
+    durum: 'Bekliyor',
+  })
+  const [formHatasi, setFormHatasi] = useState('')
+  const [formMesaji, setFormMesaji] = useState('')
 
+  const formuGuncelle = (event) => {
+    const { name, value } = event.target
+    setForm((mevcutForm) => ({ ...mevcutForm, [name]: value }))
+    setFormHatasi('')
+    setFormMesaji('')
+  }
 
+  const kayitEkle = (event) => {
+    event.preventDefault()
 
-        const arttir = () => {
-          setCount(count + 1)
-        }
+    const baslik = form.baslik.trim()
+    const konu = form.konu.trim()
 
-        const azalt = () => {
-          setCount(count - 1)
-        }
+    if (!baslik || !konu) {
+      setFormHatasi('Başlık ve konu alanlarını doldur.')
+      return
+    }
 
-        const kayitlariGetir = () => {
-          setKayitlarYuklendi(false)
-          setYukleniyor(true)
+    const yeniKayit = {
+      id: Date.now(),
+      baslik,
+      konu,
+      durum: form.durum,
+    }
 
-          setTimeout(() => {
-            setYukleniyor(false)
-            setKayitlarYuklendi(true)
-          }, 1000)
-       }
-
-        const duzArttir = () => {
-        plainCount = plainCount + 1
-}
+    setKayitlar((mevcutKayitlar) => [yeniKayit, ...mevcutKayitlar])
+    setForm({ baslik: '', konu: '', durum: 'Bekliyor' })
+    setFormHatasi('')
+    setFormMesaji('Kayıt listeye eklendi.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <main className="app-shell">
+      <header className="page-header">
+        <div className="brand-mark" aria-hidden="true">SG</div>
         <div>
+          <p className="eyebrow">REACT ÖĞRENME ALANI</p>
           <h1>Stajyer Gelişim Paneli</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+          <p className="page-description">
+            Öğrenme kayıtlarını ekle, listele ve profil sekmelerinde kendini tanıt.
           </p>
         </div>
+      </header>
 
-<div>
-
-  <p>Count: {count}</p>
-
-  <button type="button" onClick={arttir}>
-    Arttır
-  </button>
-  <br />
-  <button type="button" onClick={azalt}>
-    Azalt
-  </button>
-</div>
-
-<p>Düz değişken: {plainCount}</p>
-
-<button type="button" onClick={duzArttir}>
-  Düz değişkeni artır
-</button>
-        
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <section className="panel app-panel" aria-label="Öğrenme uygulaması">
+        <div className="tab-buttons" role="tablist" aria-label="Uygulama bölümleri">
+          {sekmeler.map((sekme) => (
+            <button
+              key={sekme}
+              id={`tab-${sekme}`}
+              type="button"
+              role="tab"
+              aria-selected={aktifSekme === sekme}
+              aria-controls="tab-content"
+              className={aktifSekme === sekme ? 'active-tab' : ''}
+              onClick={() => setAktifSekme(sekme)}
+            >
+              {sekme}
+            </button>
+          ))}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        <div
+          id="tab-content"
+          className="tab-content"
+          role="tabpanel"
+          aria-labelledby={`tab-${aktifSekme}`}
+        >
+          {aktifSekme === 'Kayıtlar' ? (
+            <div className="records-view">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">ÖĞRENME TAKİBİ</p>
+                  <h2>Kayıtlarım</h2>
+                  <p className="section-description">
+                    Formu doldur; yeni kayıt listenin başına eklensin.
+                  </p>
+                </div>
+              </div>
+
+              <form className="record-form" onSubmit={kayitEkle}>
+                <div className="form-fields">
+                  <label>
+                    Kayıt başlığı
+                    <input
+                      name="baslik"
+                      type="text"
+                      value={form.baslik}
+                      onChange={formuGuncelle}
+                      placeholder="Örn. Bileşenler"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Konu açıklaması
+                    <input
+                      name="konu"
+                      type="text"
+                      value={form.konu}
+                      onChange={formuGuncelle}
+                      placeholder="Ne öğrendiğini kısaca yaz"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Durum
+                    <select name="durum" value={form.durum} onChange={formuGuncelle}>
+                      <option>Bekliyor</option>
+                      <option>Devam ediyor</option>
+                      <option>Tamamlandı</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="form-footer">
+                  <div aria-live="polite">
+                    {formHatasi && <p className="form-message form-error">{formHatasi}</p>}
+                    {formMesaji && <p className="form-message form-success">{formMesaji}</p>}
+                  </div>
+                  <button type="submit" className="button button-primary">
+                    Kaydı ekle
+                  </button>
+                </div>
+              </form>
+
+              <div className="list-heading">
+                <h2>Öğrenme listesi</h2>
+                <span className="record-count">{kayitlar.length} kayıt</span>
+              </div>
+
+              {kayitlar.length === 0 ? (
+                <p className="empty-state">Henüz kayıt yok. İlk kaydını formdan ekleyebilirsin.</p>
+              ) : (
+                <ul className="entry-list" aria-label="Öğrenme kayıtları">
+                  {kayitlar.map((kayit) => (
+                    <KayitKarti
+                      key={kayit.id}
+                      baslik={kayit.baslik}
+                      konu={kayit.konu}
+                      durum={kayit.durum}
+                    />
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            <ProfilKarti
+              baslik={aktifSekme}
+              aciklama={profilBilgileri[aktifSekme]}
+            />
+          )}
         </div>
       </section>
-
-          <>
-      <h3>Panel Başlığı</h3>
-      <p>Panel açıklaması</p>
-
-      <input className="text-input"
-        type="text"
-        value={yazi}
-        onChange={(event) => setYazi(event.target.value)}
-      />
-
-      <p>Yazılan: {yazi}</p>
-
-  
-      <button
-      type="button"
-      className="demo-button"
-      onClick={kayitlariGetir}
-      disabled={yukleniyor}
-      >
-      Kayıtları getir
-    </button>
-
-    <button
-      type="button"
-      className="demo-button"
-      onClick={() => setListeBosMu(!listeBosMu)}
-    >
-      {listeBosMu ? "Dolu listeyi göster" : "Boş listeyi göster"}
-    </button>
-
-      {yukleniyor ? (
-        <p>Yükleniyor...</p>
-      ) : kayitlarYuklendi ? (
-        gosterilecekKayitlar.length === 0 ? (
-          <p className="empty-list">Henüz kayıt yok</p>
-        ) : (
-          <ul className="entry-list">
-            {gosterilecekKayitlar.map((kayit) => (
-              <KayitKarti
-                key={kayit.id}
-                baslik={kayit.baslik}
-                konu={kayit.konu}
-                durum={kayit.durum}
-              />
-            ))}
-          </ul>
-        )
-      ) : null}
-
-      <div className="tab-buttons">
-      <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>
-        Hakkımda
-      </button>
-
-
-      <button type="button" className={activeTab === "Öğrendiklerim" ? "active-tab" : ""} onClick={() => setActiveTab("Öğrendiklerim")}>
-        Öğrendiklerim
-      </button>
-
-      <button type="button" className={activeTab === "Hedef" ? "active-tab" : ""} onClick={() => setActiveTab("Hedef")}>
-        Hedef
-      </button>
-    </div>
-
-
-       <p>{tabContents[activeTab]}</p>
-       
-      <button type="button" className="demo-button">
-        Deneme
-      </button>
-          </>
-
-            
-          <ProfilKarti
-           baslik="Tailwind kartı"
-           aciklama="Tailwind CSS ile kart tasarımını öğreniyorum."
-          />
-
-          <ProfilKarti
-          baslik="Git commit"
-          aciklama="Değişiklikleri anlamlı bir mesajla kaydetmeyi öğrendim."
-          />
-          
-          <ProfilKarti
-          baslik="React araştırması"
-          aciklama="React bileşenlerinin tekrar kullanılabilirliğini araştırıyorum."
-         
-          />
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
