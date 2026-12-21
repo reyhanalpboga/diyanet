@@ -12,8 +12,10 @@ function KayitKarti({ baslik, konu, durum }) {
       <p>
         Durum: <span className={`status-badge ${durumSiniflari[durum]}`}>{durum}</span>
       </p>
+      {durum === "Tamamlandı" && <span>Bitti</span>}
     </li>
   )
 }
 
-export default KayitKarti
+export default KayitKarti    
+    
