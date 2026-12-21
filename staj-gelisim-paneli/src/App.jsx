@@ -21,6 +21,8 @@ function App() {
   const [activeTab, setActiveTab] = useState("Hakkımda")
   const [yazi, setYazi] = useState("")
   const [listeBosMu, setListeBosMu] = useState(false)
+  const [yukleniyor, setYukleniyor] = useState(false)
+  const [kayitlarYuklendi, setKayitlarYuklendi] = useState(false)
   const gosterilecekKayitlar = listeBosMu ? [] : sabitKayitlar
   const tabContents = {
   Hakkımda: "Ben Reyhan Alpboğa.",
@@ -37,6 +39,16 @@ function App() {
         const azalt = () => {
           setCount(count - 1)
         }
+
+        const kayitlariGetir = () => {
+          setKayitlarYuklendi(false)
+          setYukleniyor(true)
+
+          setTimeout(() => {
+            setYukleniyor(false)
+            setKayitlarYuklendi(true)
+          }, 1000)
+       }
 
         const duzArttir = () => {
         plainCount = plainCount + 1
@@ -173,6 +185,16 @@ function App() {
 
       <p>Yazılan: {yazi}</p>
 
+  
+      <button
+      type="button"
+      className="demo-button"
+      onClick={kayitlariGetir}
+      disabled={yukleniyor}
+      >
+      Kayıtları getir
+    </button>
+
     <button
       type="button"
       className="demo-button"
@@ -181,20 +203,24 @@ function App() {
       {listeBosMu ? "Dolu listeyi göster" : "Boş listeyi göster"}
     </button>
 
-    {gosterilecekKayitlar.length === 0 ? (
-      <p className="empty-list">Henüz kayıt yok</p>
-    ) : (
-      <ul className="entry-list">
-        {gosterilecekKayitlar.map((kayit) => (
-          <KayitKarti
-            key={kayit.id}
-            baslik={kayit.baslik}
-            konu={kayit.konu}
-            durum={kayit.durum}
-          />
-        ))}
-      </ul>
-    )}
+      {yukleniyor ? (
+        <p>Yükleniyor...</p>
+      ) : kayitlarYuklendi ? (
+        gosterilecekKayitlar.length === 0 ? (
+          <p className="empty-list">Henüz kayıt yok</p>
+        ) : (
+          <ul className="entry-list">
+            {gosterilecekKayitlar.map((kayit) => (
+              <KayitKarti
+                key={kayit.id}
+                baslik={kayit.baslik}
+                konu={kayit.konu}
+                durum={kayit.durum}
+              />
+            ))}
+          </ul>
+        )
+      ) : null}
 
       <div className="tab-buttons">
       <button type="button" className={activeTab === "Hakkımda" ? "active-tab" : ""} onClick={() => setActiveTab("Hakkımda")}>
